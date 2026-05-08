@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1778237183463",
+    "nom": "Mr Jean",
+    "nbheures": 40,
+    "tauxhoraire": 15000
+  },
+  {
+    "id": "1778237208594",
+    "nom": "Mr Roger",
+    "nbheures": 20,
+    "tauxhoraire": 20000
+  },
+  {
+    "id": "1778237248106",
+    "nom": "Mr Cassan",
+    "nbheures": 40,
+    "tauxhoraire": 25000
+  }
+]

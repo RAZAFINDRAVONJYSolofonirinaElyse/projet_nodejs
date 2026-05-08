@@ -1,0 +1,118 @@
+'use client'
+
+import { useActionState } from 'react'
+import Link from 'next/link'
+import { login } from '@/app/actions/auth'
+
+export default function LoginPage() {
+  const [state, action, pending] = useActionState(login, undefined)
+
+  return (
+    <div className="min-h-screen flex">
+      {/* Panneau gauche — branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-linear-to-br from-indigo-600 via-indigo-700 to-purple-800 flex-col justify-between p-12">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
+            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+            </svg>
+          </div>
+          <span className="text-white font-bold text-lg">GestEnseignant</span>
+        </div>
+        <div>
+          <h2 className="text-4xl font-bold text-white leading-tight mb-4">
+            Gérez les salaires<br />de vos enseignants
+          </h2>
+          <p className="text-indigo-200 text-lg leading-relaxed">
+            Ajoutez, modifiez et visualisez les données salariales grâce à des graphiques clairs et interactifs.
+          </p>
+          <div className="mt-10 flex gap-6">
+            {['Ajout rapide', 'Bilan visuel', 'Sécurisé'].map((f) => (
+              <div key={f} className="flex items-center gap-2 text-indigo-100 text-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-300" />
+                {f}
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="text-indigo-400 text-xs">© 2025 GestEnseignant — SUJET 11</p>
+      </div>
+
+      {/* Panneau droit — formulaire */}
+      <div className="flex-1 flex items-center justify-center p-8 bg-gray-50">
+        <div className="w-full max-w-sm">
+          <div className="lg:hidden flex items-center gap-2 mb-8">
+            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                  d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+              </svg>
+            </div>
+            <span className="font-bold text-gray-800">GestEnseignant</span>
+          </div>
+
+          <h1 className="text-2xl font-bold text-gray-900 mb-1">Bon retour !</h1>
+          <p className="text-gray-500 text-sm mb-8">Connectez-vous pour accéder au tableau de bord.</p>
+
+          <form action={action} className="space-y-4">
+            <div>
+              <label htmlFor="username" className="block text-sm font-semibold text-gray-700 mb-1.5">
+                Nom d&apos;utilisateur
+              </label>
+              <input
+                id="username" name="username" type="text" required
+                className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white text-gray-800 placeholder-gray-400
+                  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition text-sm"
+                placeholder="Votre identifiant"
+              />
+            </div>
+            <div>
+              <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1.5">
+                Mot de passe
+              </label>
+              <input
+                id="password" name="password" type="password" required
+                className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white text-gray-800 placeholder-gray-400
+                  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition text-sm"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <button
+              type="submit" disabled={pending}
+              className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white py-3 rounded-xl
+                font-semibold text-sm transition-colors shadow-sm hover:shadow-md mt-2"
+            >
+              {pending ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Connexion...
+                </span>
+              ) : 'Se connecter'}
+            </button>
+
+            {state && (
+              <div className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm ${
+                state.success ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
+              }`}>
+                <span>{state.success ? '✓' : '✗'}</span>
+                {state.message}
+              </div>
+            )}
+          </form>
+
+          <p className="mt-6 text-center text-sm text-gray-500">
+            Pas encore de compte ?{' '}
+            <Link href="/register" className="text-indigo-600 font-semibold hover:underline">
+              S&apos;inscrire
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
